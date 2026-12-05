@@ -28,7 +28,6 @@
       </a>
       <div class="flex items-center space-x-5 text-sm font-medium text-slate-600">
         <a href="#research" class="hover:text-blue-600 transition">Research</a>
-        <a href="working-papers.html" class="hover:text-blue-600 transition">Working Papers (7)</a>
         <a href="teaching-qna.html" class="hover:text-blue-600 transition">수업자료 &amp; Q&amp;A</a>
         <a href="#archive" onclick="switchTab('pubs', document.getElementById('tab-pubs'))" class="hover:text-blue-600 transition">Publications &amp; CV</a>
         <a href="https://orcid.org/0000-0003-4762-0541" target="_blank" class="text-slate-900 hover:text-blue-600 transition">ORCID ↗</a>
@@ -56,9 +55,6 @@
       <div class="flex flex-wrap gap-3 text-sm">
         <a href="#archive" onclick="switchTab('pubs', document.getElementById('tab-pubs'))" class="px-4 py-2 bg-slate-900 text-white rounded-lg hover:bg-slate-800 transition font-medium">
           게재 논문 보기 (18편)
-        </a>
-        <a href="working-papers.html" class="px-4 py-2 bg-white border border-slate-300 text-slate-800 rounded-lg hover:border-blue-400 hover:text-blue-600 transition font-medium">
-          Working Papers (7편) ↗
         </a>
         <a href="teaching-qna.html" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition font-medium">
           수업 자료 및 Q&amp;A ↗
@@ -116,13 +112,13 @@
         </button>
       </div>
       <div class="flex flex-wrap gap-2 text-xs font-medium">
-        <a href="working-papers.html" class="px-3 py-2 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-          Working Papers (7) ↗
-        </a>
+        <button type="button" onclick="openPrivatePage('working-papers.html', 'Working Papers')" class="px-3 py-2 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 transition inline-flex items-center gap-1" title="개인 로컬 디렉토리 전용">
+          <span>🔒 Working Papers</span>
+        </button>
         <a href="teaching-qna.html" class="px-3 py-2 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 transition">
           수업자료 &amp; Q&amp;A ↗
         </a>
-        <button type="button" onclick="openPrivateEditorialPage()" class="px-3 py-2 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 transition inline-flex items-center gap-1" title="개인 로컬 디렉토리 전용">
+        <button type="button" onclick="openPrivatePage('working-editoring-papers.html', '심사·편집 이력')" class="px-3 py-2 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 transition inline-flex items-center gap-1" title="개인 로컬 디렉토리 전용">
           <span>🔒 심사·편집 이력</span>
         </button>
       </div>
@@ -131,7 +127,7 @@
     <!-- TAB 1: Publications -->
     <div id="panel-pubs" class="tab-panel">
       <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-        <div class="text-sm text-slate-500">대표 논문 4편이 기본 표시됩니다. <a href="working-papers.html" class="text-blue-600 font-medium hover:underline ml-1">심사 중 및 연구 중 논문(Working Papers 7편) 보기 →</a></div>
+        <div class="text-sm text-slate-500">대표 논문 4편이 기본 표시됩니다.</div>
         <div class="flex flex-wrap gap-1.5 text-xs font-medium">
           <button onclick="filterPubs('selected', this)" class="filter-btn active px-3 py-1 rounded-md border border-slate-300 transition">대표 논문 (4)</button>
           <button onclick="filterPubs('all', this)" class="filter-btn px-3 py-1 rounded-md border border-slate-300 bg-white text-slate-600 hover:bg-slate-50 transition">전체 (18)</button>
@@ -519,8 +515,7 @@
       });
     }
 
-    async function openPrivateEditorialPage() {
-      const targetUrl = 'working-editoring-papers.html';
+    async function openPrivatePage(targetUrl, label) {
       if (window.location.protocol === 'file:') {
         window.location.href = targetUrl;
         return;
@@ -530,10 +525,10 @@
         if (res.ok) {
           window.location.href = targetUrl;
         } else {
-          alert('비공개 페이지입니다.\n심사·편집 활동 이력은 보안 및 비밀유지 규정상 공개 웹에 게시되지 않으며, 개인 로컬 환경에서만 열람할 수 있습니다.');
+          alert('비공개 페이지입니다.\n[' + label + '] 내역은 보안상 공개 웹에 게시되지 않으며, 개인 로컬 환경에서만 열람할 수 있습니다.');
         }
       } catch (e) {
-        alert('비공개 페이지입니다.\n심사·편집 활동 이력은 보안 및 비밀유지 규정상 공개 웹에 게시되지 않으며, 개인 로컬 환경에서만 열람할 수 있습니다.');
+        alert('비공개 페이지입니다.\n[' + label + '] 내역은 보안상 공개 웹에 게시되지 않으며, 개인 로컬 환경에서만 열람할 수 있습니다.');
       }
     }
   </script>
