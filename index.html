@@ -22,21 +22,45 @@
 
   <!-- Minimal Header -->
   <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200">
-    <div class="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
-      <a href="#" class="font-bold text-lg tracking-tight text-slate-900">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <a href="#" class="font-bold text-lg tracking-tight text-slate-900 whitespace-nowrap shrink-0">
         Eui-Bang Lee <span class="text-blue-600 font-medium text-sm ml-1">Lab</span>
       </a>
-      <div class="flex items-center space-x-5 text-sm font-medium text-slate-600">
+      <!-- Desktop Menu -->
+      <div class="hidden md:flex items-center space-x-4 text-sm font-medium text-slate-600 whitespace-nowrap">
         <a href="#research" class="hover:text-blue-600 transition">Research</a>
-        <a href="hssc-editorial.html" class="hover:text-blue-600 transition">편집위원소개</a>
+        <a href="hssc-editorial.html" class="hover:text-blue-600 transition">저널소개(편집위원)</a>
         <a href="teaching-qna.html" class="hover:text-blue-600 transition">수업자료 Q&amp;A</a>
-        <button type="button" onclick="openPrivatePage('working-papers.html', 'Working Papers')" class="px-3 py-2 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 transition inline-flex items-center gap-1" title="개인 로컬 디렉토리 전용">
-          <span>🔒 Working</span>
+        <button type="button" onclick="openPrivatePage('working-papers.html', 'Working Papers')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 transition inline-flex items-center gap-1" title="개인 로컬 디렉토리 전용">
+          <span>🔒 Working Papers</span>
         </button>
-        <button type="button" onclick="openPrivatePage('working-editoring-papers.html', '심사·편집 이력')" class="px-3 py-2 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 transition inline-flex items-center gap-1" title="개인 로컬 디렉토리 전용">
-          <span>🔒 Editoring</span>
+        <button type="button" onclick="openPrivatePage('working-editoring-papers.html', '심사·편집 이력')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 transition inline-flex items-center gap-1" title="개인 로컬 디렉토리 전용">
+          <span>🔒 Editor&amp;Review History</span>
         </button>
         <a href="https://orcid.org/0000-0003-4762-0541" target="_blank" class="text-slate-900 hover:text-blue-600 transition">ORCID ↗</a>
+      </div>
+      <!-- Mobile Menu Button -->
+      <button type="button" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 transition" aria-label="메뉴 열기">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-2 text-sm font-medium text-slate-700">
+      <a href="#research" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-blue-600">Research</a>
+      <a href="hssc-editorial.html" class="block py-1.5 hover:text-blue-600">저널소개(편집위원)</a>
+      <a href="teaching-qna.html" class="block py-1.5 hover:text-blue-600">수업자료 Q&amp;A</a>
+      <div class="flex flex-wrap gap-2 pt-1">
+        <button type="button" onclick="openPrivatePage('working-papers.html', 'Working Papers')" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition text-xs">
+          🔒 Working Papers
+        </button>
+        <button type="button" onclick="openPrivatePage('working-editoring-papers.html', '심사·편집 이력')" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition text-xs">
+          🔒 Editor&amp;Review History
+        </button>
+        <a href="https://orcid.org/0000-0003-4762-0541" target="_blank" class="px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 transition text-xs">
+          ORCID ↗
+        </a>
       </div>
     </div>
   </header>
@@ -539,6 +563,11 @@
       } catch (e) {
         alert('비공개 페이지입니다.\n[' + label + '] 내역은 보안상 공개 웹에 게시되지 않으며, 개인 로컬 환경에서만 열람할 수 있습니다.');
       }
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      if (menu) menu.classList.toggle('hidden');
     }
   </script>
 
