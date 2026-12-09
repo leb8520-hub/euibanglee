@@ -28,9 +28,14 @@
       </a>
       <div class="flex items-center space-x-5 text-sm font-medium text-slate-600">
         <a href="#research" class="hover:text-blue-600 transition">Research</a>
-        <a href="hssc-editorial.html" class="hover:text-blue-600 transition">편집위원 저널소개</a>
-        <a href="teaching-qna.html" class="hover:text-blue-600 transition">수업자료 &amp; Q&amp;A</a>
-        <a href="#archive" onclick="switchTab('pubs', document.getElementById('tab-pubs'))" class="hover:text-blue-600 transition">Publications &amp; CV</a>
+        <a href="hssc-editorial.html" class="hover:text-blue-600 transition">편집위원소개</a>
+        <a href="teaching-qna.html" class="hover:text-blue-600 transition">수업자료 Q&amp;A</a>
+        <button type="button" onclick="openPrivatePage('working-papers.html', 'Working Papers')" class="px-3 py-2 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 transition inline-flex items-center gap-1" title="개인 로컬 디렉토리 전용">
+          <span>🔒 Working</span>
+        </button>
+        <button type="button" onclick="openPrivatePage('working-editoring-papers.html', '심사·편집 이력')" class="px-3 py-2 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 transition inline-flex items-center gap-1" title="개인 로컬 디렉토리 전용">
+          <span>🔒 Editoring</span>
+        </button>
         <a href="https://orcid.org/0000-0003-4762-0541" target="_blank" class="text-slate-900 hover:text-blue-600 transition">ORCID ↗</a>
       </div>
     </div>
@@ -54,14 +59,14 @@
         삼성전자, LG CNS, KB국민은행 등 26년간의 산업계·학계 경험을 토대로 실증적 AI 솔루션을 탐구합니다.
       </p>
       <div class="flex flex-wrap gap-3 text-sm">
-        <a href="#archive" onclick="switchTab('pubs', document.getElementById('tab-pubs'))" class="px-4 py-2 bg-slate-900 text-white rounded-lg hover:bg-slate-800 transition font-medium">
+        <a href="#archive" onclick="switchTab('pubs', document.getElementById('tab-pubs'))" class="px-4 py-2 bg-blue-800 text-white rounded-lg hover:bg-blue-900 transition font-medium">
           게재 논문 보기 (18편)
         </a>
-        <a href="teaching-qna.html" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition font-medium">
-          수업 자료 및 Q&amp;A ↗
-        </a>
-        <a href="#archive" onclick="switchTab('cv', document.getElementById('tab-cv'))" class="px-4 py-2 bg-white border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition font-medium">
+        <a href="#archive" onclick="switchTab('cv', document.getElementById('tab-cv'))" class="px-4 py-2 bg-blue-600 border border-slate-300 text-white rounded-lg hover:bg-blue-700 transition font-medium">
           주요 경력 및 학력
+        </a>
+        <a href="#archive" onclick="switchTab('patents', document.getElementById('tab-patents'))" class="px-4 py-2 bg-white border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition font-medium">
+          특허 및 수상 내역
         </a>
       </div>
     </div>
@@ -110,17 +115,6 @@
         </button>
         <button id="tab-patents" onclick="switchTab('patents', this)" class="tab-btn px-4 py-2 text-sm font-medium rounded-lg border border-slate-300 text-slate-600 bg-white hover:bg-slate-50 transition">
           Patents &amp; Awards
-        </button>
-      </div>
-      <div class="flex flex-wrap gap-2 text-xs font-medium">
-        <button type="button" onclick="openPrivatePage('working-papers.html', 'Working Papers')" class="px-3 py-2 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 transition inline-flex items-center gap-1" title="개인 로컬 디렉토리 전용">
-          <span>🔒 Working Papers</span>
-        </button>
-        <a href="teaching-qna.html" class="px-3 py-2 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 transition">
-          수업자료 &amp; Q&amp;A ↗
-        </a>
-        <button type="button" onclick="openPrivatePage('working-editoring-papers.html', '심사·편집 이력')" class="px-3 py-2 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 transition inline-flex items-center gap-1" title="개인 로컬 디렉토리 전용">
-          <span>🔒 심사·편집 이력</span>
         </button>
       </div>
     </div>
