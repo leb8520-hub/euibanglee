@@ -146,9 +146,9 @@
     <!-- TAB 1: Publications -->
     <div id="panel-pubs" class="tab-panel">
       <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-        <div class="text-sm text-slate-500">대표 논문 4편이 기본 표시됩니다.</div>
+        <div class="text-sm text-slate-500">대표 논문 5편이 기본 표시됩니다.</div>
         <div class="flex flex-wrap gap-1.5 text-xs font-medium">
-          <button onclick="filterPubs('selected', this)" class="filter-btn active px-3 py-1 rounded-md border border-slate-300 transition">대표 논문 (4)</button>
+          <button onclick="filterPubs('selected', this)" class="filter-btn active px-3 py-1 rounded-md border border-slate-300 transition">대표 논문 (5)</button>
           <button onclick="filterPubs('all', this)" class="filter-btn px-3 py-1 rounded-md border border-slate-300 bg-white text-slate-600 hover:bg-slate-50 transition">전체 (18)</button>
           <button onclick="filterPubs('sci', this)" class="filter-btn px-3 py-1 rounded-md border border-slate-300 bg-white text-slate-600 hover:bg-slate-50 transition">SSCI/SCIE (9)</button>
           <button onclick="filterPubs('scopus', this)" class="filter-btn px-3 py-1 rounded-md border border-slate-300 bg-white text-slate-600 hover:bg-slate-50 transition">SCOPUS/Int'l (5)</button>
@@ -169,7 +169,7 @@
           </p>
         </div>
 
-        <div class="pub-item p-4 rounded-xl bg-white border border-slate-200 hidden" data-cat="scopus" >
+        <div class="pub-item p-4 rounded-xl bg-white border border-slate-200 hidden" data-cat="scopus" data-selected="true">
           <div class="flex items-center gap-2 mb-1 text-xs">
             <span class="font-semibold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">SCOPUS / ESCI Q1· 2026</span>
             <span class="text-slate-400">International Journal of Data Science and Analytics, Vol. 22</span>
